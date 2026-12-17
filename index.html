@@ -71,7 +71,9 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 
 <main>
 <style>
-.scrolly{position:relative;height:620vh;background:var(--sky)}
+.scrolly{position:relative;height:520vh;background:var(--sky)}
+html{scroll-snap-type:y proximity}
+.snaps{position:absolute;inset:0;pointer-events:none}.snaps i{position:absolute;left:0;width:1px;height:1px;scroll-snap-align:start}
 .pin{position:sticky;top:66px;height:calc(100vh - 66px);overflow:hidden}
 .pin .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
 .steps{position:relative;height:min(520px,70vh)}
@@ -97,13 +99,20 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
 .badge b{position:absolute;inset:0;display:grid;place-items:center;font:40px/1 "DM Serif Display",serif;color:#fff}
 .tag{position:absolute;right:-30px;top:12%;background:var(--bg);color:var(--ink);font:18px/1.1 "DM Serif Display",serif;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);box-shadow:0 12px 26px -12px rgba(10,20,70,.45);transform:rotate(5deg);z-index:3;transition:opacity .3s}
-.hint{position:absolute;left:50%;bottom:18px;translate:-50% 0;font-size:13px;font-weight:700;color:var(--soft);transition:opacity .3s}
+.nav2{position:absolute;left:50%;bottom:18px;translate:-50% 0;display:flex;align-items:center;gap:14px;background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:6px 6px 6px 18px;box-shadow:0 14px 30px -14px rgba(10,20,70,.45);z-index:4;transition:opacity .3s}
+.nav2 b{font-size:14px;color:var(--soft);font-weight:700;min-width:44px}
+.nav2 .bar{width:90px;height:6px;border-radius:6px;background:var(--line);overflow:hidden}.nav2 .bar i{display:block;height:100%;width:0;background:var(--L);border-radius:6px}
+.nav2 button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--L);color:#fff;font:700 15px Outfit,sans-serif;cursor:pointer}
+.nav2 button span{display:inline-block;animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.dots i{cursor:pointer;pointer-events:auto}
 @media(max-width:860px){.scrolly{height:560vh}.pin .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;align-content:start;padding-top:14px}
 .stage{order:-1;height:auto}.phone{height:44vh;border-radius:30px;padding:7px}.screen{border-radius:24px}.notch{width:54px;height:14px;top:6px}
 .stage::before{width:min(300px,80%)}.badge{width:88px;height:88px;left:-20px}.badge b{font-size:28px}.tag{display:none}.dots{right:-18px}
-.steps{height:auto;min-height:40vh}.st{justify-content:flex-start}.st small{margin-bottom:6px}.st h1,.st h2{font-size:clamp(30px,8.4vw,44px);max-width:none}.st p{margin:10px 0 16px;font-size:16px}.st .btn{min-height:46px;padding:0 20px}.hint{display:none}}
+.steps{height:auto;min-height:40vh}.st{justify-content:flex-start}.st small{margin-bottom:6px}.st h1,.st h2{font-size:clamp(30px,8.4vw,44px);max-width:none}.st p{margin:10px 0 16px;font-size:16px}.st .btn{min-height:46px;padding:0 20px}.nav2{bottom:max(14px,env(safe-area-inset-bottom));padding:4px 4px 4px 14px;gap:10px}.nav2 .bar{width:56px}.nav2 button{min-height:40px;padding:0 14px;font-size:14px;white-space:nowrap}.st .btn:not(.solid){display:none}body.inhero .dock{opacity:0;pointer-events:none}.dock{transition:opacity .3s}}
 </style>
 <section class="scrolly" id="top" aria-label="Meet Kelley">
+  <div class="snaps" id="snaps" aria-hidden="true"></div>
   <div class="pin">
     <div class="wrap">
       <div class="steps" id="steps"><div class="st on"><small>Living beautifully at any age</small><h1>Your buyers don't trust ads. They trust <em>her</em>.</h1><p>The shoppers with real spending power have seen every trick. What still moves them is a woman who has lived it. Meet Kelley Lamm.</p><div class="ctas"><a class="btn solid" href="mailto:kelleylamm@kelleylamm.com?subject=UGC%20partnership">Email Kelley</a><a class="btn" href="https://www.tiktok.com/@kelleys_keepers" target="_blank" rel="noopener">@kelleys_keepers</a></div></div><div class="st"><small>Wellness after 60</small><h2>She lives the routine your product <em>fits into</em>.</h2><p>Healthy aging isn't a trend for Kelley. It's her everyday self-care routine, so your product shows up inside real life, not a set.</p></div><div class="st"><small>Credibility you can't fake</small><h2>A decade in publishing. A lifetime in <em>marketing</em>.</h2><p>Magazine owner, award-winning publisher, keynote speaker and builder of many businesses. She knew what a hook was before TikTok did.</p></div><div class="st"><small>Seen on KSDK, KMOV, FOX 2</small><h2>Natural on camera. <em>Trusted</em> on screen.</h2><p>Years of TV, radio and the IN YOUR CITY Show mean she tells your product's story in seconds, warmly and clearly.</p></div><div class="st"><small>Lifestyle discoveries</small><h2>She keeps it before she <em>films</em> it.</h2><p>Every product earns its spot in her home first. That's why her audience believes her, and buys.</p></div><div class="st"><small>Let's work together</small><h2>Make your product <em>a keeper</em>.</h2><p style="font:italic clamp(20px,1.8vw,26px)/1.25 'DM Serif Display',serif;color:var(--ink);margin:16px 0 0">"It's not about looking younger. It's about living better."</p><p>Email Kelley your product and goal. You'll get three hook ideas back, whether you work together or not.</p><div class="ctas"><a class="btn solid" href="mailto:kelleylamm@kelleylamm.com?subject=UGC%20partnership">Email Kelley</a><a class="btn" href="#story">See her story</a></div></div></div>
@@ -115,7 +124,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
         </div>
       </div>
     </div>
-    <p class="hint" id="hint">Scroll to meet Kelley ↓</p>
+    <div class="nav2" id="nav2"><b id="stepn">1 / 6</b><span class="bar"><i id="pbar"></i></span><button id="nextb" type="button">Keep scrolling <span>↓</span></button></div>
   </div>
 </section>
 
@@ -347,21 +356,29 @@ const story=[
 // prerendered: $('#feed').innerHTML=story.map(([k],i)=>
 // prerendered: $('#dots').innerHTML=story.map((_,i)=>`<
 const sts=[...document.querySelectorAll('.st')],fv=[...document.querySelectorAll('#feed video')],dots=[...document.querySelectorAll('#dots i')];
-const sec=$('.scrolly'),feed=$('#feed'),tag=$('#tag'),hint=$('#hint'),N=story.length;
+const sec=$('.scrolly'),feed=$('#feed'),tag=$('#tag'),N=story.length,nav2=$('#nav2'),stepn=$('#stepn'),pbar=$('#pbar'),nextb=$('#nextb'),snaps=$('#snaps');
 let cur=-1,tick=false;
 const ss=x=>x*x*(3-2*x);
+const span=()=>sec.offsetHeight-(innerHeight-66);
+const stepY=i=>sec.offsetTop-66+(i+.3)/N*span();
+const layoutSnaps=()=>{snaps.innerHTML=story.map((_,i)=>`<i style="top:${(i+.3)/N*span()}px"></i>`).join('')};
+const go=i=>{if(i>=N){const n=sec.nextElementSibling;scrollTo({top:n.offsetTop-66,behavior:reduce?'auto':'smooth'});return}scrollTo({top:stepY(i),behavior:reduce?'auto':'smooth'})};
+nextb.addEventListener('click',()=>go(cur+1));
+dots.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
 const draw=()=>{tick=false;
- const r=sec.getBoundingClientRect(),span=r.height-(innerHeight-66);
- const p=Math.min(1,Math.max(0,-r.top/span))*N;
+ const r=sec.getBoundingClientRect(),sp=span();
+ const raw=Math.min(1,Math.max(0,-r.top/sp)),p=raw*N;
  const idx=Math.min(N-1,Math.floor(p)),f=p-idx;
  const pos=Math.min(N-1,idx+(f<.72||idx===N-1?0:ss((f-.72)/.28)));
  feed.style.transform=`translateY(${-pos*100}%)`;
- hint.style.opacity=p>.15?0:1;
+ pbar.style.width=(raw*100)+'%';
+ const inh=r.bottom>=innerHeight*.9;nav2.style.opacity=inh?1:0;nav2.style.pointerEvents=inh?'auto':'none';document.body.classList.toggle('inhero',inh);
  if(idx!==cur){cur=idx;sts.forEach((s,i)=>s.classList.toggle('on',i===idx));dots.forEach((d,i)=>d.classList.toggle('on',i===idx));tag.textContent=story[idx][2];
+  stepn.textContent=`${idx+1} / ${N}`;nextb.firstChild.textContent=idx===N-1?'See her story ':'Keep scrolling ';
   fv.forEach((v,i)=>{if(i===idx){if(!reduce)v.play().catch(()=>{})}else v.pause()});}
 };
 addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(draw)}},{passive:true});
-addEventListener('resize',draw);draw();
+addEventListener('resize',()=>{layoutSnaps();draw()});layoutSnaps();draw();
 
 const niche=["Wellness after 60", "Healthy aging", "Style over 50", "Self-care for mature women", "Confidence at any age", "Lifestyle discoveries", "Positive mindset", "Supplements", "Home and kitchen"];
 // prerendered: $('#niche').innerHTML=niche.map(n=>`<li>
