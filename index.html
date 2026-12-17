@@ -53,56 +53,60 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 <nav class="top" aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top">Kelley <i>Lamm</i></a>
-    <ul><li><a href="#story">Her story</a></li><li><a href="#wellness">Wellness</a></li><li><a href="#work">Work</a></li><li><a href="#inside">What I make</a></li><li><a href="#faq">FAQ</a></li></ul>
+    <ul><li><a href="#top">Meet Kelley</a></li><li><a href="#story">Her story</a></li><li><a href="#wellness">Wellness</a></li><li><a href="#work">Work</a></li><li><a href="#inside">What I make</a></li><li><a href="#faq">FAQ</a></li></ul>
     <a class="btn" href="mailto:kelleylamm@kelleylamm.com">Email Kelley</a>
   </div>
 </nav>
 
 <main>
 <style>
-.hero{position:relative;overflow:hidden;background:var(--sky)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:center;min-height:calc(100vh - 66px);padding-block:64px}
-.hero h1{font-size:clamp(46px,6.4vw,94px);max-width:11ch}
-.hero h1 em{font-style:italic;position:relative;white-space:nowrap}
-.hero h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;background:var(--berry);opacity:.85;border-radius:4px;z-index:-1}
-.hero p{font-size:clamp(18px,1.4vw,21px);max-width:42ch;margin:26px 0 34px;color:var(--soft)}
+.scrolly{position:relative;height:620vh;background:var(--sky)}
+.pin{position:sticky;top:66px;height:calc(100vh - 66px);overflow:hidden}
+.pin .wrap{height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.steps{position:relative;height:min(520px,70vh)}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s;pointer-events:none}
+.st.on{opacity:1;transform:none;pointer-events:auto}
+.st small{font-weight:700;color:var(--berry);font-size:15px;margin-bottom:14px}
+.st h1,.st h2{font-size:clamp(42px,5.6vw,84px);max-width:12ch}
+.st h1 em,.st h2 em{font-style:italic;position:relative;white-space:nowrap}
+.st h1 em::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;background:var(--berry);opacity:.85;border-radius:4px;z-index:-1}
+.st p{font-size:clamp(18px,1.4vw,21px);max-width:42ch;margin:22px 0 30px;color:var(--soft)}
 .ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.cover{position:relative;justify-self:center;width:min(420px,86vw);aspect-ratio:8.5/11;background:var(--L);color:#fff;border-radius:6px;box-shadow:0 50px 80px -40px rgba(10,20,80,.7),0 0 0 10px #fff;transform:rotate(3deg);animation:float 7s ease-in-out infinite;transition:transform .4s}
-.media{position:absolute;inset:0;overflow:hidden;border-radius:6px}
-.cover:hover{transform:rotate(0) scale(1.02)}
-.cover svg.bg,.cvid,.shade{position:absolute;inset:0;width:100%;height:100%}.cvid{width:124%;height:auto;left:-12%;top:-3%;inset:auto}.cvid{position:absolute;left:-12%;top:-3%}.shade{background:linear-gradient(180deg,rgba(14,26,79,.75) 0%,rgba(14,26,79,0) 30%,rgba(14,26,79,0) 62%,rgba(14,26,79,.92) 100%)}.mast{text-shadow:0 4px 20px rgba(0,0,0,.3)}
-.mast{position:absolute;top:5%;left:0;right:0;text-align:center;font:clamp(56px,7.4vw,92px)/.9 "DM Serif Display",serif;letter-spacing:.02em}
-.issue{position:absolute;top:2.2%;left:6%;right:6%;display:flex;justify-content:space-between;font-size:11px;font-weight:700;letter-spacing:.04em}
-.lines{position:absolute;left:6%;bottom:4%;right:32%;display:grid;gap:8px}
-.lines b{display:block;font:clamp(18px,1.9vw,24px)/1 "DM Serif Display",serif;color:#ffd5db}
-.lines span{font-size:13px;font-weight:500;line-height:1.3}
-.badge{position:absolute;right:-40px;bottom:-34px;width:150px;height:150px;z-index:3}
+.stage{position:relative;height:100%;display:grid;place-items:center}
+.stage::before{content:"";position:absolute;width:min(460px,90%);aspect-ratio:1;background:var(--L);border-radius:48% 52% 46% 54%/55% 45% 55% 45%;animation:spin 30s linear infinite}
+.phone{position:relative;height:min(640px,78vh);aspect-ratio:9/19;border-radius:46px;background:#0b0f24;padding:11px;box-shadow:0 50px 80px -36px rgba(10,20,80,.7);transform:rotate(-4deg)}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#000}
+.notch{position:absolute;top:10px;left:50%;translate:-50% 0;width:88px;height:24px;border-radius:20px;background:#0b0f24;z-index:3}
+.feed{height:100%;will-change:transform}
+.feed video{display:block;width:100%;height:100%;object-fit:cover}
+.dots{position:absolute;right:-26px;top:50%;translate:0 -50%;display:grid;gap:8px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .3s,height .3s}
+.dots i.on{background:var(--L);height:22px;border-radius:6px}
+.badge{position:absolute;left:-46px;bottom:8%;width:128px;height:128px;z-index:3}
 .badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
-.badge b{position:absolute;inset:0;display:grid;place-items:center;font:44px/1 "DM Serif Display",serif;color:#fff}
-.stars{position:absolute;inset:0;pointer-events:none}
-.stars span{position:absolute;color:var(--lapis);animation:twinkle 3s ease-in-out infinite}
-@media(max-width:880px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.badge{right:-10px;bottom:-30px;width:120px;height:120px}.badge b{font-size:36px}}
+.badge b{position:absolute;inset:0;display:grid;place-items:center;font:40px/1 "DM Serif Display",serif;color:#fff}
+.tag{position:absolute;right:-30px;top:12%;background:var(--bg);color:var(--ink);font:18px/1.1 "DM Serif Display",serif;padding:12px 16px;border-radius:16px;border:1.5px solid var(--line);box-shadow:0 12px 26px -12px rgba(10,20,70,.45);transform:rotate(5deg);z-index:3;transition:opacity .3s}
+.hint{position:absolute;left:50%;bottom:18px;translate:-50% 0;font-size:13px;font-weight:700;color:var(--soft);transition:opacity .3s}
+@media(max-width:860px){.scrolly{height:560vh}.pin .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:8px;align-content:start;padding-top:14px}
+.stage{order:-1;height:auto}.phone{height:44vh;border-radius:30px;padding:7px}.screen{border-radius:24px}.notch{width:54px;height:14px;top:6px}
+.stage::before{width:min(300px,80%)}.badge{width:88px;height:88px;left:-20px}.badge b{font-size:28px}.tag{display:none}.dots{right:-18px}
+.steps{height:auto;min-height:40vh}.st{justify-content:flex-start}.st small{margin-bottom:6px}.st h1,.st h2{font-size:clamp(30px,8.4vw,44px);max-width:none}.st p{margin:10px 0 16px;font-size:16px}.st .btn{min-height:46px;padding:0 20px}.hint{display:none}}
 </style>
-<header id="top" class="hero">
-  <div class="stars" id="stars" aria-hidden="true"></div>
-  <div class="wrap">
-    <div>
-      <h1>Your buyers don't trust ads. They trust <em>her</em>.</h1>
-      <p>The people with real spending power have seen every trick in the book. What still moves them is a woman who's lived it. I'm Kelley Lamm: 63, wellness obsessed, and I make UGC that turns your product into a keeper.</p>
-      <div class="ctas">
-        <a class="btn solid" href="mailto:kelleylamm@kelleylamm.com?subject=UGC%20partnership">Email Kelley</a>
-        <a class="btn" href="https://www.tiktok.com/@kelleys_keepers" target="_blank" rel="noopener">@kelleys_keepers<span class="sr"> on TikTok (opens in new tab)</span></a>
+<section class="scrolly" id="top" aria-label="Meet Kelley">
+  <div class="pin">
+    <div class="wrap">
+      <div class="steps" id="steps"></div>
+      <div class="stage" aria-hidden="true">
+        <div class="phone"><div class="screen"><div class="notch"></div><div class="feed" id="feed"></div></div>
+          <div class="dots" id="dots"></div>
+          <div class="tag" id="tag">No big install</div>
+          <div class="badge"><svg viewBox="0 0 150 150"><defs><path id="circ" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs><circle cx="75" cy="75" r="72" fill="#9b1b30"/><text font-family="Outfit,sans-serif" font-size="12.5" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#circ">WELLNESS FOCUSED ✦ BUSINESS BUILDER ✦ SPEAKER ✦ </textPath></text></svg><b>63</b></div>
+        </div>
       </div>
     </div>
-    <div class="cover" aria-hidden="true">
-      <div class="media"><svg class="bg" viewBox="0 0 340 440" preserveAspectRatio="xMidYMid slice" id="coverart"></svg><video class="cvid" src="media/k6.mp4" poster="media/k6.jpg" muted loop playsinline autoplay></video><div class="shade"></div></div>
-      <div class="issue"><span>THE WELLNESS ISSUE</span><span>ST. LOUIS</span></div>
-      <div class="mast">Keepers</div>
-      <div class="lines"><div><b>63 and thriving</b><span>Her wellness routine, unfiltered</span></div><div><b>The finds worth keeping</b><span>Home, style, coffee and Olive's picks</span></div></div>
-      <div class="badge"><svg viewBox="0 0 150 150"><defs><path id="circ" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1 -112 0"/></defs><circle cx="75" cy="75" r="72" fill="#9b1b30"/><text font-family="Outfit,sans-serif" font-size="12.5" font-weight="700" fill="#fff" letter-spacing="2"><textPath href="#circ">WELLNESS FOCUSED ✦ BUSINESS BUILDER ✦ SPEAKER ✦ </textPath></text></svg><b>63</b></div>
-    </div>
+    <p class="hint" id="hint">Scroll to meet Kelley ↓</p>
   </div>
-</header>
+</section>
 
 <style>
 #story{background:var(--deep);color:#eef1ff}
@@ -295,16 +299,10 @@ const L='#1f45d6',D='#0e1a4f',B='#9b1b30',C='#fbf6ea';
 const star=(x,y,r,f,o=1)=>{let p='';for(let i=0;i<10;i++){const a=Math.PI/5*i-Math.PI/2,R=i%2?r*.45:r;p+=(i?'L':'M')+(x+R*Math.cos(a)).toFixed(1)+' '+(y+R*Math.sin(a)).toFixed(1)}return `<path d="${p}z" fill="${f}" opacity="${o}"/>`};
 const flower=(x,y,s,f)=>`<g transform="translate(${x} ${y}) scale(${s})">${[0,60,120,180,240,300].map(a=>`<ellipse rx="5" ry="10" cy="-10" fill="${f}" transform="rotate(${a})"/>`).join('')}<circle r="5" fill="${B}"/></g>`;
 
-/* cover art: folk vine with winged heart, stars */
-let v='<rect width="340" height="440" fill="'+L+'"/>';
-v+='<path d="M250 440C250 380 300 360 280 300S220 250 250 190" stroke="#c9d4ff" stroke-width="4" fill="none" opacity=".8"/>';
-[[262,400,1],[292,340,.9],[258,280,1],[276,220,.85]].forEach(([x,y,s])=>v+=flower(x,y,s,'#e6ecff'));
-v+='<g transform="translate(250 175)"><path d="M0 14C-20 0-14-16 0-8 14-16 20 0 0 14z" fill="#c9d4ff"/><path d="M-8-2c-18-10-30 0-34 8 10-2 20 0 26 2M8-2c18-10 30 0 34 8-10-2-20 0-26 2" fill="#e6ecff"/></g>';
-[[40,150,7],[86,120,5],[300,120,6],[60,250,5],[210,110,4],[160,300,5]].forEach(([x,y,r])=>v+=star(x,y,r,'#fff',.85));
-$('#coverart').innerHTML=v;
+
 
 const sprinkle=(el,n)=>{let h='';for(let i=0;i<n;i++){h+=`<span style="left:${(i*37+11)%97}%;top:${(i*53+7)%93}%;font-size:${10+(i*7)%16}px;animation-delay:${(i*.37)%3}s">✦</span>`}$(el).innerHTML=h};
-sprinkle('#stars',14);sprinkle('#stars2',16);
+sprinkle('#stars2',16);
 document.querySelectorAll('#stars2 span').forEach(s=>s.style.color='#ffd5db');
 
 const facts=[['A <i>decade</i> in publishing','Ten years of owning magazines and winning awards as a publisher.'],['<i>Many</i> businesses built','I know what it takes to launch a product and make people want it, because I\'ve done it again and again.'],['A <i>speaker</i> career','Keynotes, emcee work and spokesperson roles. Put me in front of an audience and I\'ll hold it.'],['Marketing for <i>a long time</i>','We won\'t say how long. Let\'s just say I knew what a hook was before TikTok did.']];
@@ -326,7 +324,33 @@ const setLive=(m,live)=>{const v=m.querySelector('video'),b=m.querySelector('.sn
 minis.forEach(m=>{const v=m.querySelector('video');m.querySelector('.snd').addEventListener('click',()=>{const live=!m.classList.contains('live');minis.forEach(o=>o!==m&&setLive(o,false));if(live)v.currentTime=0;setLive(m,live);v.play().catch(()=>{})})});
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!reduce){v.play().catch(()=>{})}else{v.pause();if(!e.isIntersecting)setLive(v.closest('.mini'),false)}}),{threshold:.4});
 minis.forEach(m=>vio.observe(m.querySelector('video')));
-const cv=document.querySelector('.cvid');if(reduce)cv.pause();
+const story=[
+['k1','<small>For wellness, home and lifestyle brands</small><h1>Your buyers don\'t trust ads. They trust <em>her</em>.</h1><p>The shoppers with real spending power have seen every trick. What still moves them is a woman who has lived it. Meet Kelley Lamm.</p><div class="ctas"><a class="btn solid" href="mailto:kelleylamm@kelleylamm.com?subject=UGC%20partnership">Email Kelley</a><a class="btn" href="https://www.tiktok.com/@kelleys_keepers" target="_blank" rel="noopener">@kelleys_keepers</a></div>','No big install'],
+['k2','<small>63 and wellness focused</small><h2>She lives the routine your product <em>fits into</em>.</h2><p>Wellness isn\'t a trend for Kelley. It\'s every single day, so your product shows up inside a real routine, not a set.</p>','The other dose'],
+['k4','<small>Credibility you can\'t fake</small><h2>A decade in publishing. A lifetime in <em>marketing</em>.</h2><p>Magazine owner, award-winning publisher, keynote speaker and builder of many businesses. She knew what a hook was before TikTok did.</p>','63 and thriving'],
+['k7','<small>Seen on KSDK, KMOV, FOX 2</small><h2>Natural on camera. <em>Trusted</em> on screen.</h2><p>Years of TV, radio and the IN YOUR CITY Show mean she tells your product\'s story in seconds, warmly and clearly.</p>','Her daily ritual'],
+['k3','<small>Real finds, real use</small><h2>She keeps it before she <em>films</em> it.</h2><p>Every product earns its spot in her home first. That\'s why her audience believes her, and buys.</p>','Bag-worthy snacks'],
+['k6','<small>Let\'s work together</small><h2>Make your product <em>a keeper</em>.</h2><p>Email Kelley your product and goal. You\'ll get three hook ideas back, whether you work together or not.</p><div class="ctas"><a class="btn solid" href="mailto:kelleylamm@kelleylamm.com?subject=UGC%20partnership">Email Kelley</a><a class="btn" href="#story">See her story</a></div>','Kelley\'s Keepers']
+];
+$('#steps').innerHTML=story.map(([,html],i)=>`<div class="st${i?'':' on'}">${html}</div>`).join('');
+$('#feed').innerHTML=story.map(([k],i)=>`<video src="media/${k}.mp4" poster="media/${k}.jpg" muted loop playsinline ${i?'preload="none"':'autoplay preload="auto"'}></video>`).join('');
+$('#dots').innerHTML=story.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+const sts=[...document.querySelectorAll('.st')],fv=[...document.querySelectorAll('#feed video')],dots=[...document.querySelectorAll('#dots i')];
+const sec=$('.scrolly'),feed=$('#feed'),tag=$('#tag'),hint=$('#hint'),N=story.length;
+let cur=-1,tick=false;
+const ss=x=>x*x*(3-2*x);
+const draw=()=>{tick=false;
+ const r=sec.getBoundingClientRect(),span=r.height-(innerHeight-66);
+ const p=Math.min(1,Math.max(0,-r.top/span))*N;
+ const idx=Math.min(N-1,Math.floor(p)),f=p-idx;
+ const pos=Math.min(N-1,idx+(f<.72||idx===N-1?0:ss((f-.72)/.28)));
+ feed.style.transform=`translateY(${-pos*100}%)`;
+ hint.style.opacity=p>.15?0:1;
+ if(idx!==cur){cur=idx;sts.forEach((s,i)=>s.classList.toggle('on',i===idx));dots.forEach((d,i)=>d.classList.toggle('on',i===idx));tag.textContent=story[idx][2];
+  fv.forEach((v,i)=>{if(i===idx){if(!reduce)v.play().catch(()=>{})}else v.pause()});}
+};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener('resize',draw);draw();
 
 const niche=['Wellness and healthy aging','Supplements','Hair and skin','Home and kitchen','Snacks and drinks','Fashion and confidence','Coffee','Pets','Books and gifts'];
 $('#niche').innerHTML=niche.map(n=>`<li>${n}</li>`).join('');
